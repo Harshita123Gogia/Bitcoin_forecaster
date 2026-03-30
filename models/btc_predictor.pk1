@@ -1,0 +1,29 @@
+import pandas as pd
+import pickle
+import os
+from sklearn.linear_model import LinearRegression
+
+# 1. Ensure folders exist
+os.makedirs('data', exist_ok=True)
+os.makedirs('models', exist_ok=True)
+
+# 2. Create the CSV file automatically
+data = {
+    'Date': ['2026-03-26', '2026-03-27', '2026-03-28', '2026-03-29', '2026-03-30'],
+    'Close': [6681960.10, 6521626.16, 6292044.95, 6253508.29, 6335140.71]
+}
+df = pd.DataFrame(data)
+df.to_csv('data/raw_btc.csv', index=False)
+print("✅ Created data/raw_btc.csv")
+
+# 3. Create the PKL file (Training a dummy model)
+# We use indices [0,1,2,3] to predict [1,2,3,4]
+X = [[0], [1], [2], [3]] 
+y = [6521626, 6292044, 6253508, 6335140]
+
+model = LinearRegression()
+model.fit(X, y)
+
+with open('models/btc_predictor.pkl', 'wb') as f:
+    pickle.dump(model, f)
+print("✅ Created models/btc_predictor.pkl")

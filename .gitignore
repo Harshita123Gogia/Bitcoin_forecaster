@@ -1,0 +1,14 @@
+# Environments
+venv/
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Project Specific Data (Usually kept local)
+data/*.csv
+models/*.pkl
+
+# VS Code settings
+.vscode/
